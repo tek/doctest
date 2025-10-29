@@ -100,7 +100,7 @@ parse args = withGhc args $ \modules_ -> withTempOutputDir $ do
                      $ filterToposortToModules
 #endif
                      $ topSortModuleGraph False mods Nothing
-  reverse <$> mapM (loadModPlugins >=> parseModule) sortedMods
+  reverse <$> mapM (loadModPlugins >=> parseModule) [ m | ModuleNodeCompile m <- sortedMods ]
   where
 
     -- copied from Haddock/GhcUtils.hs
